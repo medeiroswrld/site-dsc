@@ -151,12 +151,15 @@ export async function getStockVehicles(): Promise<Vehicle[]> {
  * Derived from the cached list rather than its own query. A used-car lot holds
  * tens of vehicles, not thousands, so filtering in memory is faster than a
  * second round trip and keeps one cache entry instead of one per slug.
+ *
+ * Procura só no catálogo público: as páginas de veículo são geradas sob
+ * demanda, e um vendido encontrado aqui voltaria a ter página "à venda".
  */
 export async function getVehicleBySlug(
   slug: string,
 ): Promise<Vehicle | undefined> {
-  const all = await getAllVehicles();
-  return all.find((vehicle) => vehicle.slug === slug);
+  const stock = await getStockVehicles();
+  return stock.find((vehicle) => vehicle.slug === slug);
 }
 
 export async function getFeaturedVehicles(limit = 6): Promise<Vehicle[]> {

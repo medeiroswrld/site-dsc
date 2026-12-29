@@ -4,11 +4,10 @@ import { siteConfig } from "@/lib/site";
 /**
  * A 404 na raiz da aplicação.
  *
- * Existe porque `dynamicParams: false` recusa a rota no roteamento, antes de
- * qualquer layout: a tela de 404 do grupo (site) nunca é alcançada, e sem esta
- * o visitante recebe a página cinza padrão do Next. É o caminho que um link
- * antigo de veículo vendido percorre, que é justamente o caso mais provável de
- * 404 neste site.
+ * Atende endereço que não corresponde a rota nenhuma. Ele é recusado no
+ * roteamento, antes de qualquer layout: a tela de 404 do grupo (site) não é
+ * alcançada, e sem esta o visitante recebe a página cinza padrão do Next. Link
+ * antigo de veículo vendido não passa por aqui — cai na tela do grupo (site).
  *
  * O projeto não tem layout na raiz — cada grupo traz o seu — então esta página
  * monta o próprio documento, e os estilos vão inline em vez de virem do
